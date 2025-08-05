@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>GRAN GALATEA :: ACCESS TERMINAL</title>
+  <title>TRILONECO SERVICES :: ACCESS TERMINAL</title>
   <style>
     body {
       background: black;
@@ -40,7 +40,7 @@
 </head>
 <body>
   <div id="terminal">
-    Initializing Galactic Access Terminal v3.7...\n
+    Initializing TriloneCo Access Terminal v3.7...\n
     Loading secure network...\n
     Establishing uplink...\n
     \n
@@ -51,22 +51,22 @@
   </div>
 
   <script>
-    const validPasswords = ["5Quadron", "Gloom", "McLovin", "Skipper", "Strawberry"];
+    const validPasswords = ["5Quadron", "Gloom", "McLovin", "Skipper", "Strawberry"].map(p => p.toLowerCase());
 
     const input = document.getElementById("passwordInput");
     const response = document.getElementById("response");
 
     input.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        const val = input.value.trim();
-        if (validPasswords.includes(val)) {
-          response.textContent = `\nACCESS GRANTED :: Welcome, Squadron 5`;
-          setTimeout(() => {
-            window.location.href = "main.html";
-          }, 1500);
-        } else {
-          response.textContent = "\nACCESS DENIED :: Invalid credentials.";
-          input.value = "";
+    if (e.key === "Enter") {
+      const val = input.value.trim().toLowerCase();
+      if (validPasswords.includes(val)) {
+        response.textContent = `\nACCESS GRANTED :: Welcome, Squadron 5`;
+        setTimeout(() => {
+          window.location.href = "main.html";
+        }, 1500);
+      } else {
+        response.textContent = "\nACCESS DENIED :: Invalid credentials.";
+        input.value = "";
         }
       }
     });
